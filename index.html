@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FutureYou 🌈 Career Quest</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
+  --secondary: #8b5cf6;
+  --accent: #ec4899;
+  --bg-dark: #0f172a;
+  --bg-card: rgba(255, 255, 255, 0.08);
+  --bg-card-hover: rgba(255, 255, 255, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-subtle: 0 4px 24px rgba(0, 0, 0, 0.15);
+  --shadow-medium: 0 8px 32px rgba(0, 0, 0, 0.2);
+  --shadow-large: 0 16px 48px rgba(0, 0, 0, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+  --gradient-subtle: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: var(--text-primary);
+  line-height: 1.6;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  background: var(--bg-card);
+  backdrop-filter: blur(40px) saturate(180%);
+  -webkit-backdrop-filter: blur(40px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: var(--shadow-large);
+  animation: appEnter 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes appEnter {
+  from {
+    transform: translateY(30px) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+header {
+  padding: 48px 40px 32px;
+  text-align: center;
+  background: var(--gradient-subtle);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 12px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  font-weight: 400;
+  margin: 0;
+}
+
+.progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-primary);
+  transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.scene {
+  height: 420px;
+  min-height: 360px;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.12);
+  animation: fadeSlide 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.scene-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.scene-image.loaded {
+  opacity: 1;
+}
+
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top center, rgba(255, 255, 255, 0.06), transparent 45%), linear-gradient(to top, rgba(15, 23, 42, 0.8), transparent 50%);
+  pointer-events: none;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  padding: 48px 40px;
+  animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.content p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+button {
+  padding: 20px 28px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  cursor: pointer;
+  background: var(--bg-card);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-medium);
+  border-color: var(--primary-light);
+}
+
+button:hover::before {
+  opacity: 0.1;
+}
+
+button:active {
+  transform: translateY(-2px);
+}
+
+.primary {
+  width: 100%;
+  margin-top: 28px;
+  background: var(--gradient-primary);
+  border: none;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 22px 32px;
+}
+
+.primary::before {
+  display: none;
+}
+
+.primary:hover {
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.4);
+  transform: translateY(-4px) scale(1.01);
+}
+
+.primary:hover::before {
+  opacity: 0;
+}
+
+.back {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-secondary);
+  padding: 12px 20px;
+  font-size: 0.9rem;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back::before {
+  display: none;
+}
+
+.back:hover {
+  border-color: var(--primary-light);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+
+.back:active {
+  transform: translateY(0);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 18px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  margin-bottom: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input::placeholder {
+  color: var(--text-muted);
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary-light);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px;
+}
+
+select option {
+  background: var(--bg-dark);
+  color: var(--text-primary);
+}
+
+/* Monkey Guide */
+.monkey {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  font-size: 56px;
+  animation: float 3s ease-in-out infinite;
+  cursor: pointer;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+  z-index: 100;
+}
+
+.monkey:hover {
+  transform: scale(1.1);
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.thought {
+  position: fixed;
+  bottom: 120px;
+  right: 32px;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  padding: 18px 24px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+  max-width: 280px;
+  display: none;
+  animation: thoughtPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--shadow-medium);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  z-index: 100;
+}
+
+.thought::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: 24px;
+  width: 20px;
+  height: 20px;
+  background: rgba(15, 23, 42, 0.95);
+  transform: rotate(45deg);
+  border-right: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+@keyframes thoughtPop {
+  from {
+    transform: scale(0.8) translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.result {
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.result h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.card {
+  margin-top: 32px;
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--bg-card-hover);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  animation: cardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  box-shadow: var(--shadow-subtle);
+}
+
+@keyframes cardEnter {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.card h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+}
+
+.card p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  body {
+    padding: 12px;
+  }
+  
+  header {
+    padding: 36px 24px 24px;
+  }
+  
+  header h1 {
+    font-size: 2rem;
+  }
+  
+  header p {
+    font-size: 1rem;
+  }
+  
+  .content {
+    padding: 36px 24px;
+  }
+  
+  .content h2 {
+    font-size: 1.5rem;
+  }
+  
+  .options {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  
+  button {
+    padding: 18px 24px;
+    font-size: 0.95rem;
+  }
+  
+  .scene {
+    height: 200px;
+  }
+  
+  .monkey {
+    font-size: 48px;
+    bottom: 24px;
+    right: 24px;
+  }
+  
+  .thought {
+    bottom: 100px;
+    right: 24px;
+    max-width: 240px;
+    font-size: 0.9rem;
+  }
+  
+  .result {
+    padding: 40px 24px;
+  }
+  
+  .result h1 {
+    font-size: 1.8rem;
+  }
+  
+  .card {
+    padding: 28px;
+  }
+  
+  .card h2 {
+    font-size: 1.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .content h2 {
+    font-size: 1.3rem;
+  }
+  
+  button {
+    padding: 16px 20px;
+    font-size: 0.9rem;
+  }
+}
+/* Signature */
+.signature {
+  position: fixed;
+  left: 18px;
+  bottom: 12px;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 120;
+}
+/* Resources box (small, optional learning links) */
+.resources {
+  position: fixed;
+  left: 18px;
+  bottom: 64px;
+  max-width: 320px;
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--text-secondary);
+  border: 1px solid var(--glass-border);
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+  z-index: 120;
+}
+.resources p {
+  margin: 0 0 8px 0;
+  color: var(--text-secondary);
+}
+.resources ul { list-style: disc; margin: 0 0 0 16px; padding: 0; }
+.resources a { color: var(--primary-light); text-decoration: none; }
+.resources a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>FutureYou 🌈</h1><p>Let’s find the job your brain is wired for</p></header>
+<div class="progress"><div class="progress-bar" id="bar"></div></div>
+<div class="scene" id="scene"><img id="sceneImage" class="scene-image" alt="Question scene" /></div>
+<div class="content" id="content"></div>
+</div>
+<div class="monkey" onclick="toggleThought()">🐵</div>
+<div class="thought" id="thought"></div>
+<div class="signature">By Waed El Zein</div>
+<script>
+const content=document.getElementById('content');
+const scene=document.getElementById('scene');
+const sceneImage=document.getElementById('sceneImage');
+const bar=document.getElementById('bar');
+const thought=document.getElementById('thought');
+let step=0;let user={};let answerHistory=[];
+const score={doctor:0,nurse:0,engineer:0,software:0,designer:0,lawyer:0,teacher:0,psychologist:0,business:0,scientist:0,architect:0,media:0};
+const monkeyThoughts=["Hmm… interesting choice 🤔","This says a LOT about you 👀","Your future self is smiling rn 🐵","No wrong answers, promise","Okay okay I see the vision ✨"];
+const questions=[
+{q:"A patient arrives with unclear symptoms. You feel most drawn to…",img:"https://images.unsplash.com/photo-1580281657521-6c97f9f5c9b4?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Diagnosing and treating','doctor'],['Providing constant care','nurse'],['Analyzing medical data','scientist'],['Supporting emotionally','psychologist']]},
+{q:"A company wants to build a new digital product. You want to…",img:"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Code the system','software'],['Design the interface','designer'],['Manage the project','business'],['Ensure legal compliance','lawyer']]},
+{q:"A child struggles to understand a concept. You instinctively…",img:"https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Explain differently','teacher'],['Assess emotional blocks','psychologist'],['Create visuals','designer'],['Document progress','business']]},
+{q:"You’re given land and a budget. Your excitement comes from…",img:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Designing the building','architect'],['Ensuring safety','engineer'],['Planning costs','business'],['Visual storytelling','media']]},
+{q:"A system fails under pressure. You prefer to…",img:"https://images.unsplash.com/photo-1518773553398-650c184e0bb3?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Debug logically','software'],['Redesign structure','engineer'],['Communicate with team','business'],['Document evidence','lawyer']]},
+{q:"Someone confides a deep personal issue. You…",img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Listen and guide','psychologist'],['Advise legally','lawyer'],['Refer medically','doctor'],['Support emotionally','nurse']]},
+{q:"A brand wants attention. You think about…",img:"https://images.unsplash.com/photo-1485217988980-11786ced9454?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Visual identity','designer'],['Public campaigns','media'],['Market strategy','business'],['Ethical boundaries','lawyer']]},
+{q:"In a lab, you feel most alive when…",img:"https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Running experiments','scientist'],['Applying theory','engineer'],['Documenting findings','teacher'],['Analyzing impact','doctor']]},
+{q:"A student looks up to you. You want to be known as…",img:"https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Inspiring mentor','teacher'],['Mental guide','psychologist'],['Role model','media'],['Strategic leader','business']]},
+{q:"Which stress feels most meaningful?",img:"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Life-saving urgency','doctor'],['Deadlines & launches','software'],['Creative pressure','designer'],['Court responsibility','lawyer']]},
+{q:"You enjoy work that is…",img:"https://images.unsplash.com/photo-1519241047957-be31d7379a5d?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Hands-on care','nurse'],['Logic-heavy','engineer'],['People-focused','teacher'],['Vision-driven','architect']]},
+{q:"When explaining ideas, you prefer…",img:"https://images.unsplash.com/photo-1487014679447-9f8336841d58?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Visuals','designer'],['Data','scientist'],['Stories','media'],['Examples','teacher']]},
+{q:"Your ideal impact is…",img:"https://images.unsplash.com/photo-1496309732348-362f690b40f8?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Saving lives','doctor'],['Shaping minds','teacher'],['Building systems','engineer'],['Shaping culture','media']]},
+{q:"You’re praised most for your…",img:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Empathy','psychologist'],['Precision','scientist'],['Leadership','business'],['Creativity','designer']]},
+{q:"In a crisis, people expect you to…",img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Take charge','doctor'],['Analyze quietly','scientist'],['Communicate clearly','teacher'],['Protect rights','lawyer']]},
+{q:"Which future excites you most?",img:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Hospital','doctor'],['Startup','software'],['School','teacher'],['Courtroom','lawyer']]},
+{q:"You feel fulfilled when…",img:"https://images.unsplash.com/photo-1518977956815-0b55c11b72ec?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Helping individuals','nurse'],['Solving puzzles','engineer'],['Expressing ideas','media'],['Building strategy','business']]},
+{q:"Your brain loves…",img:"https://images.unsplash.com/photo-1483058712412-4245e9b90334?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Patterns','scientist'],['People','psychologist'],['Systems','software'],['Aesthetics','designer']]},
+{q:"If you failed once, you’d…",img:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Try again','engineer'],['Reflect emotionally','psychologist'],['Rebrand','media'],['Analyze legally','lawyer']]},
+{q:"Your legacy would ideally be…",img:"https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&crop=entropy&w=1400&q=80",o:[['Lives improved','doctor'],['Knowledge shared','teacher'],['Worlds designed','architect'],['Businesses built','business']]}
+];
+function toggleThought(text){if(text)thought.innerText=text;thought.style.display=thought.style.display==='none'?'block':'none'}
+function intro(){scene.style.display='none';content.innerHTML=`<h2>Hi future icon 🌟</h2><p>This is not a boring test. This is a journey. Answer honestly and I’ll guide you 🐵</p><button class='primary' onclick='userinfo()'>Start →</button>`;toggleThought(monkeyThoughts[0])}
+function userinfo(){content.innerHTML=`<h2>About you</h2><input id='name' placeholder='Your name'><select><option>Student</option><option>Professional</option></select><input placeholder='Hobbies'><button class='primary' onclick='start()'>Continue →</button>`;toggleThought(monkeyThoughts[1])}
+function start(){user.name=document.getElementById('name').value||'Explorer';scene.style.display='block';render()}
+function render(){const q=questions[step];bar.style.width=`${(step/questions.length)*100}%`;const imageUrl=`${q.img}`;sceneImage.classList.remove('loaded');sceneImage.onload=()=>sceneImage.classList.add('loaded');sceneImage.src=imageUrl;const backButton=step>0?`<button class='back' onclick='goBack()'>← Back</button>`:'';content.innerHTML=backButton+`<h2>${q.q}</h2><div class='options'>`+q.o.map(x=>`<button onclick=choose('${x[1]}')>${x[0]}</button>`).join('')+`</div>`;toggleThought(monkeyThoughts[Math.floor(Math.random()*monkeyThoughts.length)])}
+function choose(cat){score[cat]++;answerHistory.push(cat);step++;step<questions.length?render():result()}
+function goBack(){if(step>0){step--;const lastAnswer=answerHistory.pop();score[lastAnswer]--;render()}}
+function result(){
+    scene.style.display='none';
+    const best = Object.keys(score).reduce((a,b) => score[a] > score[b] ? a : b);
+    content.innerHTML = `
+      <div class='result'>
+        <h1>${user.name}, we cracked it 🧠✨</h1>
+        <p>Your answers align most with:</p>
+        <div class='card'>
+          <h2>${best.toUpperCase()}</h2>
+          <p>This career matches how you think, feel, and act under pressure.</p>
+        </div>
+        <div class='card' style='margin-top:12px; text-align:center;'>
+          <p style='color:var(--text-secondary); margin-bottom:8px;'>If you want resources where you can start learning things you like, click below:</p>
+          <a href="resources.html" class="primary" style="width:auto; padding:12px 20px; display:inline-block;">Open Resources →</a>
+        </div>
+      </div>
+    `;
+    toggleThought('Told you I had you 🐵💛');
+}
+intro();
+</script>
+</body>
+</html>
